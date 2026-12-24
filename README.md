@@ -165,8 +165,8 @@ No real IP addresses, passwords, password hashes, VM images, assessment material
 
 ## AI-Assisted Development
 
-As a Systems and Network Administration student, my primary focus is infrastructure deployment, configuration management and troubleshooting rather than software development.
+I am a Systems and Network Administration student at HOGENT with a particular interest in Digital Forensics and Incident Response (DFIR).
 
-I used AI to assist with writing Ansible playbooks, generating automation scripts and documenting the project. Throughout the process, I deployed the virtual machines, executed the automation, investigated errors and verified the resulting configurations in my lab environment.
+AI was used to assist with writing Ansible playbooks, generating automation scripts and documenting this project. My involvement focused on infrastructure deployment, configuration, troubleshooting and validating the results in a virtualized lab environment.
 
-The objective of this project was to understand how infrastructure automation works in practice and develop a repeatable deployment workflow, rather than write every line of code independently.
+The goal was not to demonstrate independent software development skills, but to develop a practical understanding of infrastructure automation and build a foundation for future security monitoring, log analysis, digital forensics and incident response projects.
