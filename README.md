@@ -163,6 +163,10 @@ No real IP addresses, passwords, password hashes, VM images, assessment material
 - [BIND 9 documentation](https://bind9.readthedocs.io/)
 - [Kopia documentation](https://kopia.io/docs/)
 
-## Next steps
+## AI-Assisted Development
 
-I would like to develop this further using Ansible roles, encrypted variables, automated integration tests and a more complete Infrastructure as Code pipeline. This project is part of my learning path toward infrastructure engineering and Site Reliability Engineering.
+As a Systems and Network Administration student, my primary focus is infrastructure deployment, configuration management and troubleshooting rather than software development.
+
+I used AI to assist with writing Ansible playbooks, generating automation scripts and documenting the project. Throughout the process, I deployed the virtual machines, executed the automation, investigated errors and verified the resulting configurations in my lab environment.
+
+The objective of this project was to understand how infrastructure automation works in practice and develop a repeatable deployment workflow, rather than write every line of code independently.
