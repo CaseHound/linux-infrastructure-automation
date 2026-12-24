@@ -1,0 +1,17 @@
+---
+- name: Verify provisioned Ubuntu guests
+  hosts: all
+  gather_facts: true
+  become: true
+  tasks:
+    - name: Confirm inventory identity and expected OS
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.hostname | lower == inventory_hostname | lower
+          - ansible_facts.distribution == 'Ubuntu'
+          - ansible_facts.distribution_version == '24.04'
+    - name: Confirm privilege escalation
+      ansible.builtin.command: id -u
+      register: effective_uid
+      changed_when: false
+      failed_when: effective_uid.stdout != '0'

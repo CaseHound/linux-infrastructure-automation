@@ -1,0 +1,31 @@
+---
+- name: Configure web server
+  hosts: web
+  become: true
+  tasks:
+    - name: Install Apache and NFS client
+      ansible.builtin.apt:
+        name:
+          - apache2
+          - nfs-common
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+    - name: Deploy example page
+      ansible.builtin.copy:
+        content: "<!doctype html><html lang='en'><title>Infrastructure lab</title><h1>Infrastructure lab</h1></html>\n"
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
+    - name: Enable and start Apache
+      ansible.builtin.service:
+        name: apache2
+        enabled: true
+        state: started
+    - name: Verify HTTP response
+      ansible.builtin.uri:
+        url: http://127.0.0.1/
+        return_content: true
+      register: website
+      failed_when: website.status != 200 or 'Infrastructure lab' not in website.content

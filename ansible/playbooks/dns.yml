@@ -1,0 +1,31 @@
+---
+- name: Prepare BIND DNS server
+  hosts: dns
+  become: true
+  tasks:
+    - name: Install BIND and diagnostic tools
+      ansible.builtin.apt:
+        name:
+          - bind9
+          - bind9-utils
+          - dnsutils
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+    - name: Validate BIND configuration syntax
+      ansible.builtin.command: named-checkconf
+      changed_when: false
+    - name: Enable and start BIND
+      ansible.builtin.service:
+        name: named
+        state: started
+        enabled: true
+    - name: Verify BIND recursion directly before switching local DNS
+      ansible.builtin.command:
+        argv: [dig, '@127.0.0.1', example.org, A, '+time=5', '+tries=1']
+      register: lookup_result
+      changed_when: false
+      failed_when: >
+        lookup_result.rc != 0 or
+        'status: NOERROR' not in lookup_result.stdout or
+        'ANSWER: 0' in lookup_result.stdout
